@@ -1,8 +1,6 @@
--- ╔══════════════════════════════════════════════════════════════════════════════╗
--- ║                        GODHUMAN HUB v2.0 — FULL UD                         ║
--- ║               Blox Fruits Update 31 · North Dragon · Anti-Detection         ║
--- ║     Namecall Hook · Anti-Kick · Property Spoof · Humanized Movement         ║
--- ╚══════════════════════════════════════════════════════════════════════════════╝
+-- GODHUMAN HUB v2.0 - FULL UD
+-- Blox Fruits Update 31 - North Dragon - Anti-Detection
+-- Namecall Hook - Anti-Kick - Property Spoof - Humanized Movement
 
 --// Services
 local Players = game:GetService("Players")
