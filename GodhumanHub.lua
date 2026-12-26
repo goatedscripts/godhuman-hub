@@ -57,7 +57,7 @@ end
 
 mt.__namecall = newcclosure(function(self, ...)
     local method = getnamecallmethod()
-    local args = {...}
+    local args = table.pack(...)
 
     -- Anti-Kick
     if method == "Kick" then return nil end
@@ -74,7 +74,7 @@ mt.__namecall = newcclosure(function(self, ...)
         end
     end
 
-    return oldNamecall(self, ...)
+    return oldNamecall(self, table.unpack(args))
 end)
 
 -- =======================================
@@ -185,13 +185,15 @@ end
 -- 8. SAFE REMOTE FIRE
 -- =======================================
 local function SafeFireServer(remote, ...)
+    local args = table.pack(...)
     task.wait(0.05 + math.random() * 0.15)
-    pcall(function() remote:FireServer(...) end)
+    pcall(function() remote:FireServer(table.unpack(args)) end)
 end
 
 local function SafeInvokeServer(remote, ...)
+    local args = table.pack(...)
     task.wait(0.05 + math.random() * 0.15)
-    local ok, result = pcall(function() return remote:InvokeServer(...) end)
+    local ok, result = pcall(function() return remote:InvokeServer(table.unpack(args)) end)
     if ok then return result end
     return nil
 end
