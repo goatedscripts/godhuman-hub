@@ -1,4 +1,4 @@
-\-- GODHUMAN HUB v2.0 - FULL UD
+-- GODHUMAN HUB v2.0 - FULL UD
 -- Blox Fruits Update 31 - North Dragon - Anti-Detection
 -- Namecall Hook - Anti-Kick - Property Spoof - Humanized Movement
 
@@ -26,13 +26,9 @@ pcall(function()
     end
 end)
 
--- +==============================================================================+
--- |                      ANTI-DETECTION LAYER                                   |
--- +==============================================================================+
+-- ANTI-DETECTION LAYER
 
--- =======================================
 -- 1. NAMECALL HOOK
--- =======================================
 local mt = getrawmetatable(game)
 local oldNamecall = mt.__namecall
 local oldIndex = mt.__index
@@ -59,10 +55,8 @@ mt.__namecall = newcclosure(function(self, ...)
     local method = getnamecallmethod()
     local args = table.pack(...)
 
-    -- Anti-Kick
     if method == "Kick" then return nil end
 
-    -- Block anti-cheat remotes
     if method == "FireServer" or method == "InvokeServer" then
         if typeof(self) == "Instance" then
             if self:IsA("RemoteEvent") or self:IsA("RemoteFunction") then
@@ -77,9 +71,7 @@ mt.__namecall = newcclosure(function(self, ...)
     return oldNamecall(self, table.unpack(args))
 end)
 
--- =======================================
--- 2. INDEX HOOK - spoof WalkSpeed/JumpPower reads
--- =======================================
+-- 2. INDEX HOOK
 mt.__index = newcclosure(function(self, key)
     if not checkcaller() then
         if typeof(self) == "Instance" and self:IsA("Humanoid") then
@@ -90,9 +82,7 @@ mt.__index = newcclosure(function(self, key)
     return oldIndex(self, key)
 end)
 
--- =======================================
--- 3. NEWINDEX HOOK - block speed resets
--- =======================================
+-- 3. NEWINDEX HOOK
 mt.__newindex = newcclosure(function(self, key, value)
     if not checkcaller() then
         if typeof(self) == "Instance" and self:IsA("Humanoid") then
@@ -106,9 +96,7 @@ end)
 
 setreadonly(mt, true)
 
--- =======================================
 -- 4. ANTI-TELEPORT
--- =======================================
 local _tpOk, _tpErr = pcall(function()
     local TS = game:GetService("TeleportService")
     local oldTP = TS.Teleport
@@ -122,9 +110,7 @@ local _tpOk, _tpErr = pcall(function()
     end
 end)
 
--- =======================================
 -- 5. GUI PROTECTION
--- =======================================
 local function ProtectGui(gui)
     if syn and syn.protect_gui then
         syn.protect_gui(gui)
@@ -139,9 +125,7 @@ local function ProtectGui(gui)
     gui.Parent = game.CoreGui
 end
 
--- =======================================
 -- 6. HUMANIZED TWEEN
--- =======================================
 local _activeTween = nil
 
 local function HumanTween(targetCFrame, speed)
@@ -171,9 +155,7 @@ local function CancelHumanTween()
     if _activeTween then _activeTween:Cancel(); _activeTween = nil end
 end
 
--- =======================================
 -- 7. HUMANIZED ATTACK
--- =======================================
 local function HumanAttack()
     task.wait(0.03 + math.random() * 0.05)
     VIM:SendMouseButtonEvent(0, 0, 0, true, game, 0)
@@ -182,9 +164,7 @@ local function HumanAttack()
     task.wait(0.1 + math.random() * 0.2)
 end
 
--- =======================================
 -- 8. SAFE REMOTE FIRE
--- =======================================
 local function SafeFireServer(remote, ...)
     local args = table.pack(...)
     task.wait(0.05 + math.random() * 0.15)
@@ -199,14 +179,11 @@ local function SafeInvokeServer(remote, ...)
     return nil
 end
 
-print("[Godhuman] Anti-detection layer loaded +")
+print("[Godhuman] Anti-detection layer loaded")
 
--- +==============================================================================+
--- |                              STATE                                          |
--- +==============================================================================+
+-- STATE
 
 local State = {
-    -- Farm
     AutoFarm = false,
     AutoQuest = false,
     AutoBoss = false,
@@ -218,16 +195,12 @@ local State = {
     AutoFlower = false,
     FruitSniper = false,
     InstantKill = false,
-
-    -- Player / Stats
     AutoStatsMelee = true,
     AutoStatsSword = false,
     AutoStatsGun = false,
     AutoStatsBloxFruit = true,
     AutoStatsDefense = true,
     StatsPointsEach = 10,
-
-    -- ESP
     ESPPlayer = false,
     ESPFruit = false,
     ESPChest = false,
@@ -239,40 +212,30 @@ local State = {
     ESPLegendarySword = false,
     ESPHakiColor = false,
     ESPAdvancedDealer = false,
-
-    -- Movement
     Speed = 16,
     JumpPower = 50,
     Fly = false,
     Noclip = false,
     InfiniteJump = false,
-
-    -- PvP
     AutoBounty = false,
     AutoPvP = false,
     KillAura = false,
-
-    -- Dragon
     NorthDragonFarm = false,
     AutoShardFarm = false,
     AutoSkillTree = false,
     AutoEquipNorth = false,
-
-    -- Misc
     AntiAFK = true,
     TweenSpeed = 150,
     FarmDelay = 0.3,
 }
 
--- +==============================================================================+
--- |                              GUI BUILD                                      |
--- +==============================================================================+
+-- GUI BUILD
 
 local ScreenGui = Instance.new("ScreenGui")
 ScreenGui.Name = "GodhumanHub"
 ScreenGui.ResetOnSpawn = false
 ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-ProtectGui(ScreenGui) -- PROTECTED
+ProtectGui(ScreenGui)
 
 local C = {
     bg = Color3.fromRGB(18, 18, 22),
@@ -292,7 +255,6 @@ local C = {
     sliderBg = Color3.fromRGB(40, 40, 50),
 }
 
--- Main window
 local MainFrame = Instance.new("Frame")
 MainFrame.Name = "Main"
 MainFrame.Size = UDim2.new(0, 820, 0, 520)
@@ -305,7 +267,6 @@ Instance.new("UICorner", MainFrame).CornerRadius = UDim.new(0, 12)
 local ms = Instance.new("UIStroke", MainFrame)
 ms.Color = C.border; ms.Thickness = 1
 
--- =========== SIDEBAR ===========
 local Sidebar = Instance.new("Frame")
 Sidebar.Size = UDim2.new(0, 170, 1, 0)
 Sidebar.BackgroundColor3 = C.sidebar
@@ -338,7 +299,6 @@ LogoSub.TextSize = 11
 LogoSub.Font = Enum.Font.Gotham
 LogoSub.Parent = LogoFrame
 
--- Nav items
 local sidebarButtons = {}
 local currentPage = nil
 
@@ -399,7 +359,6 @@ for i, nav in navItems do
     sidebarButtons[nav.name] = {btn = btn, label = label}
 end
 
--- Player info
 local PlayerInfo = Instance.new("Frame")
 PlayerInfo.Size = UDim2.new(1, -16, 0, 55)
 PlayerInfo.Position = UDim2.new(0, 8, 1, -60)
@@ -430,7 +389,6 @@ pSub.Font = Enum.Font.Gotham
 pSub.TextXAlignment = Enum.TextXAlignment.Left
 pSub.Parent = PlayerInfo
 
--- =========== CONTENT AREA ===========
 local ContentArea = Instance.new("Frame")
 ContentArea.Size = UDim2.new(1, -170, 1, 0)
 ContentArea.Position = UDim2.new(0, 170, 0, 0)
@@ -438,7 +396,6 @@ ContentArea.BackgroundColor3 = C.bg
 ContentArea.BorderSizePixel = 0
 ContentArea.Parent = MainFrame
 
--- Header
 local Header = Instance.new("Frame")
 Header.Size = UDim2.new(1, 0, 0, 100)
 Header.BackgroundTransparency = 1
@@ -466,7 +423,6 @@ PageSub.Font = Enum.Font.Gotham
 PageSub.TextXAlignment = Enum.TextXAlignment.Left
 PageSub.Parent = Header
 
--- Search
 local SearchFrame = Instance.new("Frame")
 SearchFrame.Size = UDim2.new(0, 220, 0, 32)
 SearchFrame.Position = UDim2.new(1, -260, 0, 14)
@@ -496,7 +452,6 @@ sBox.TextXAlignment = Enum.TextXAlignment.Left
 sBox.ClearTextOnFocus = false
 sBox.Parent = SearchFrame
 
--- Minimize btn
 local fsBtn = Instance.new("TextButton")
 fsBtn.Size = UDim2.new(0, 32, 0, 32)
 fsBtn.Position = UDim2.new(1, -32, 0, 14)
@@ -509,7 +464,6 @@ fsBtn.BorderSizePixel = 0
 fsBtn.Parent = Header
 Instance.new("UICorner", fsBtn).CornerRadius = UDim.new(0, 8)
 
--- Tab bar
 local TabBar = Instance.new("Frame")
 TabBar.Size = UDim2.new(1, -20, 0, 32)
 TabBar.Position = UDim2.new(0, 15, 0, 65)
@@ -517,7 +471,6 @@ TabBar.BackgroundTransparency = 1
 TabBar.Parent = Header
 Instance.new("UIListLayout", TabBar).FillDirection = Enum.FillDirection.Horizontal
 
--- Page scroll
 local PageScroll = Instance.new("ScrollingFrame")
 PageScroll.Size = UDim2.new(1, -20, 1, -110)
 PageScroll.Position = UDim2.new(0, 10, 0, 105)
@@ -528,9 +481,7 @@ PageScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
 PageScroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
 PageScroll.Parent = ContentArea
 
--- +==============================================================================+
--- |                         COMPONENT BUILDERS                                  |
--- +==============================================================================+
+-- COMPONENT BUILDERS
 
 local function makeCard(parent, title, order)
     local card = Instance.new("Frame")
@@ -543,12 +494,10 @@ local function makeCard(parent, title, order)
     Instance.new("UICorner", card).CornerRadius = UDim.new(0, 10)
     local st = Instance.new("UIStroke", card)
     st.Color = C.border; st.Thickness = 1
-
     local header = Instance.new("Frame")
     header.Size = UDim2.new(1, 0, 0, 36)
     header.BackgroundTransparency = 1
     header.Parent = card
-
     local hT = Instance.new("TextLabel")
     hT.Size = UDim2.new(1, -20, 1, 0)
     hT.Position = UDim2.new(0, 14, 0, 0)
@@ -559,7 +508,6 @@ local function makeCard(parent, title, order)
     hT.Font = Enum.Font.GothamBold
     hT.TextXAlignment = Enum.TextXAlignment.Left
     hT.Parent = header
-
     local list = Instance.new("Frame")
     list.Size = UDim2.new(1, -16, 0, 0)
     list.Position = UDim2.new(0, 8, 0, 36)
@@ -569,13 +517,11 @@ local function makeCard(parent, title, order)
     local ll = Instance.new("UIListLayout", list)
     ll.SortOrder = Enum.SortOrder.LayoutOrder
     ll.Padding = UDim.new(0, 2)
-
     local pad = Instance.new("Frame")
     pad.Size = UDim2.new(1, 0, 0, 8)
     pad.BackgroundTransparency = 1
     pad.LayoutOrder = 9999
     pad.Parent = list
-
     return list
 end
 
@@ -585,7 +531,6 @@ local function makeToggle(parent, label, stateKey, order)
     row.BackgroundTransparency = 1
     row.LayoutOrder = order or 0
     row.Parent = parent
-
     local lbl = Instance.new("TextLabel")
     lbl.Size = UDim2.new(1, -60, 1, 0)
     lbl.Position = UDim2.new(0, 6, 0, 0)
@@ -596,7 +541,6 @@ local function makeToggle(parent, label, stateKey, order)
     lbl.Font = Enum.Font.Gotham
     lbl.TextXAlignment = Enum.TextXAlignment.Left
     lbl.Parent = row
-
     local track = Instance.new("TextButton")
     track.Size = UDim2.new(0, 42, 0, 22)
     track.Position = UDim2.new(1, -50, 0.5, -11)
@@ -605,7 +549,6 @@ local function makeToggle(parent, label, stateKey, order)
     track.AutoButtonColor = false
     track.Parent = row
     Instance.new("UICorner", track).CornerRadius = UDim.new(1, 0)
-
     local knob = Instance.new("Frame")
     knob.Size = UDim2.new(0, 18, 0, 18)
     knob.Position = UDim2.new(0, 2, 0.5, -9)
@@ -613,7 +556,6 @@ local function makeToggle(parent, label, stateKey, order)
     knob.BorderSizePixel = 0
     knob.Parent = track
     Instance.new("UICorner", knob).CornerRadius = UDim.new(1, 0)
-
     local function upd()
         local on = State[stateKey]
         track.BackgroundColor3 = on and C.toggleOn or C.toggleOff
@@ -621,7 +563,6 @@ local function makeToggle(parent, label, stateKey, order)
             Position = on and UDim2.new(1, -20, 0.5, -9) or UDim2.new(0, 2, 0.5, -9)
         }):Play()
     end
-
     track.MouseButton1Click:Connect(function()
         State[stateKey] = not State[stateKey]
         upd()
@@ -635,7 +576,6 @@ local function makeSlider(parent, label, stateKey, min, max, order)
     row.BackgroundTransparency = 1
     row.LayoutOrder = order or 0
     row.Parent = parent
-
     local lbl = Instance.new("TextLabel")
     lbl.Size = UDim2.new(0.5, 0, 0, 20)
     lbl.Position = UDim2.new(0, 6, 0, 2)
@@ -646,7 +586,6 @@ local function makeSlider(parent, label, stateKey, min, max, order)
     lbl.Font = Enum.Font.Gotham
     lbl.TextXAlignment = Enum.TextXAlignment.Left
     lbl.Parent = row
-
     local valBox = Instance.new("TextBox")
     valBox.Size = UDim2.new(0, 44, 0, 22)
     valBox.Position = UDim2.new(1, -50, 0, 1)
@@ -659,7 +598,6 @@ local function makeSlider(parent, label, stateKey, min, max, order)
     valBox.ClearTextOnFocus = true
     valBox.Parent = row
     Instance.new("UICorner", valBox).CornerRadius = UDim.new(0, 6)
-
     local bar = Instance.new("Frame")
     bar.Size = UDim2.new(1, -16, 0, 6)
     bar.Position = UDim2.new(0, 8, 0, 30)
@@ -667,14 +605,12 @@ local function makeSlider(parent, label, stateKey, min, max, order)
     bar.BorderSizePixel = 0
     bar.Parent = row
     Instance.new("UICorner", bar).CornerRadius = UDim.new(1, 0)
-
     local fill = Instance.new("Frame")
     fill.Size = UDim2.new(math.clamp((State[stateKey] - min) / (max - min), 0, 1), 0, 1, 0)
     fill.BackgroundColor3 = C.slider
     fill.BorderSizePixel = 0
     fill.Parent = bar
     Instance.new("UICorner", fill).CornerRadius = UDim.new(1, 0)
-
     local kn = Instance.new("Frame")
     kn.Size = UDim2.new(0, 14, 0, 14)
     kn.Position = UDim2.new(1, -7, 0.5, -7)
@@ -683,7 +619,6 @@ local function makeSlider(parent, label, stateKey, min, max, order)
     kn.ZIndex = 2
     kn.Parent = fill
     Instance.new("UICorner", kn).CornerRadius = UDim.new(1, 0)
-
     local sliding = false
     bar.InputBegan:Connect(function(input)
         if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then sliding = true end
@@ -700,7 +635,6 @@ local function makeSlider(parent, label, stateKey, min, max, order)
             valBox.Text = tostring(val)
         end
     end)
-
     valBox.FocusLost:Connect(function()
         local n = tonumber(valBox.Text)
         if n then
@@ -734,9 +668,7 @@ local function makeTab(parent, name, order, active)
     pd.PaddingRight = UDim.new(0, 10)
 end
 
--- +==============================================================================+
--- |                           PAGE BUILDER                                      |
--- +==============================================================================+
+-- PAGE BUILDER
 
 local function clearContent()
     for _, c in PageScroll:GetChildren() do if c:IsA("GuiObject") then c:Destroy() end end
@@ -749,14 +681,12 @@ local function twoCol()
     wrapper.AutomaticSize = Enum.AutomaticSize.Y
     wrapper.BackgroundTransparency = 1
     wrapper.Parent = PageScroll
-
     local left = Instance.new("Frame")
     left.Size = UDim2.new(0.48, 0, 0, 0)
     left.AutomaticSize = Enum.AutomaticSize.Y
     left.BackgroundTransparency = 1
     left.Parent = wrapper
     Instance.new("UIListLayout", left).Padding = UDim.new(0, 10)
-
     local right = Instance.new("Frame")
     right.Size = UDim2.new(0.48, 0, 0, 0)
     right.Position = UDim2.new(0.52, 0, 0, 0)
@@ -764,7 +694,6 @@ local function twoCol()
     right.BackgroundTransparency = 1
     right.Parent = wrapper
     Instance.new("UIListLayout", right).Padding = UDim.new(0, 10)
-
     return left, right
 end
 
@@ -790,7 +719,6 @@ local function buildPage(name)
         makeToggle(c2, "Auto Flower", "AutoFlower", 3)
         makeToggle(c2, "Fruit Sniper", "FruitSniper", 4)
         makeToggle(c2, "Auto Sea Event", "AutoSeaEvent", 5)
-
     elseif name == "Dragon" then
         PageTitle.Text = "Dragon"
         PageSub.Text = "North Dragon auto-unlock, mastery & shard farm"
@@ -804,7 +732,6 @@ local function buildPage(name)
         local c2 = makeCard(R, "Skill Tree & Equip", 1)
         makeToggle(c2, "Auto Unlock Skill Tree", "AutoSkillTree", 1)
         makeToggle(c2, "Auto Equip North Dragon", "AutoEquipNorth", 2)
-
     elseif name == "Player" then
         PageTitle.Text = "Player"
         PageSub.Text = "Stats, ESP, movement"
@@ -830,7 +757,6 @@ local function buildPage(name)
         makeToggle(c2, "Blox Fruit", "AutoStatsBloxFruit", 4)
         makeToggle(c2, "Defense", "AutoStatsDefense", 5)
         makeSlider(c2, "Points Each Time", "StatsPointsEach", 1, 100, 6)
-
     elseif name == "PvP" then
         PageTitle.Text = "PvP"
         PageSub.Text = "Auto bounty, kill aura, combat"
@@ -839,7 +765,6 @@ local function buildPage(name)
         makeToggle(c1, "Auto Bounty Hunt", "AutoBounty", 1)
         makeToggle(c1, "Auto PvP", "AutoPvP", 2)
         makeToggle(c1, "Kill Aura", "KillAura", 3)
-
     elseif name == "Events" then
         PageTitle.Text = "Events"
         PageSub.Text = "Sea events, raids, special events"
@@ -847,7 +772,6 @@ local function buildPage(name)
         local c1 = makeCard(L, "Event Farm", 1)
         makeToggle(c1, "Auto Sea Event", "AutoSeaEvent", 1)
         makeToggle(c1, "Auto Raid", "AutoRaid", 2)
-
     elseif name == "Quests" then
         PageTitle.Text = "Quests"
         PageSub.Text = "Auto quest accept, complete & turn in"
@@ -855,7 +779,6 @@ local function buildPage(name)
         local c1 = makeCard(L, "Quest Automation", 1)
         makeToggle(c1, "Auto Quest", "AutoQuest", 1)
         makeToggle(c1, "Auto Boss Quest", "AutoBoss", 2)
-
     elseif name == "Teleport" then
         PageTitle.Text = "Teleport"
         PageSub.Text = "Island teleport (humanized tween)"
@@ -892,7 +815,6 @@ local function buildPage(name)
                 end
             end)
         end
-
     elseif name == "Settings" then
         PageTitle.Text = "Settings"
         PageSub.Text = "Movement, misc, hub settings"
@@ -909,7 +831,6 @@ local function buildPage(name)
     end
 end
 
--- =========== SIDEBAR WIRING ===========
 local function selectPage(name)
     currentPage = name
     for n, data in sidebarButtons do
@@ -925,7 +846,6 @@ end
 
 selectPage("Farm")
 
--- =========== DRAGGABLE ===========
 local dragging, dragStart, startPos
 Header.InputBegan:Connect(function(input)
     if input.UserInputType == Enum.UserInputType.MouseButton1 then
@@ -950,9 +870,7 @@ fsBtn.MouseButton1Click:Connect(function()
     Sidebar.Visible = not minimized
 end)
 
--- +==============================================================================+
--- |                    CORE LOOPS - ALL HUMANIZED                               |
--- +==============================================================================+
+-- CORE LOOPS - ALL HUMANIZED
 
 local function getRP()
     local c = player.Character
@@ -974,7 +892,6 @@ local function nearestMob(range)
     return best
 end
 
--- Auto Farm (humanized)
 task.spawn(function()
     while true do
         if State.AutoFarm then
@@ -988,7 +905,6 @@ task.spawn(function()
     end
 end)
 
--- North Dragon mastery farm (humanized)
 task.spawn(function()
     while true do
         if State.NorthDragonFarm then
@@ -1002,7 +918,6 @@ task.spawn(function()
     end
 end)
 
--- Shard farm / sea events (humanized)
 task.spawn(function()
     while true do
         if State.AutoShardFarm or State.AutoSeaEvent then
@@ -1025,7 +940,6 @@ task.spawn(function()
     end
 end)
 
--- Skill tree unlock (safe remote fire)
 task.spawn(function()
     while true do
         if State.AutoSkillTree then
@@ -1052,7 +966,6 @@ task.spawn(function()
     end
 end)
 
--- Auto equip north dragon (safe remote)
 task.spawn(function()
     while true do
         if State.AutoEquipNorth then
@@ -1076,7 +989,6 @@ task.spawn(function()
     end
 end)
 
--- Fruit sniper (humanized)
 task.spawn(function()
     while true do
         if State.FruitSniper then
@@ -1103,7 +1015,6 @@ task.spawn(function()
     end
 end)
 
--- Auto chest (humanized)
 task.spawn(function()
     while true do
         if State.AutoChest then
@@ -1129,7 +1040,6 @@ task.spawn(function()
     end
 end)
 
--- Auto stats (safe remote)
 task.spawn(function()
     while true do
         pcall(function()
@@ -1158,7 +1068,6 @@ task.spawn(function()
     end
 end)
 
--- ESP
 local espParts = {}
 local function clearESP()
     for _, v in espParts do pcall(function() v:Destroy() end) end
@@ -1215,7 +1124,6 @@ task.spawn(function()
     end
 end)
 
--- Noclip
 RunService.Stepped:Connect(function()
     if State.Noclip then
         local c = player.Character
@@ -1227,7 +1135,6 @@ RunService.Stepped:Connect(function()
     end
 end)
 
--- Walk speed / jump (applied through checkcaller so spoof still works)
 RunService.Heartbeat:Connect(function()
     local c = player.Character
     if c and c:FindFirstChild("Humanoid") then
@@ -1236,7 +1143,6 @@ RunService.Heartbeat:Connect(function()
     end
 end)
 
--- Infinite jump
 UIS.JumpRequest:Connect(function()
     if State.InfiniteJump then
         local c = player.Character
@@ -1246,7 +1152,6 @@ UIS.JumpRequest:Connect(function()
     end
 end)
 
--- Anti-AFK
 player.Idled:Connect(function()
     if State.AntiAFK then
         VIM:SendKeyEvent(true, Enum.KeyCode.Space, false, game)
@@ -1255,14 +1160,12 @@ player.Idled:Connect(function()
     end
 end)
 
--- Respawn
 player.CharacterAdded:Connect(function(c)
     character = c
     humanoid = c:WaitForChild("Humanoid")
     rootPart = c:WaitForChild("HumanoidRootPart")
 end)
 
--- =========== KEYBIND ===========
 UIS.InputBegan:Connect(function(input, gpe)
     if gpe then return end
     if input.KeyCode == Enum.KeyCode.RightControl then
@@ -1270,7 +1173,6 @@ UIS.InputBegan:Connect(function(input, gpe)
     end
 end)
 
--- =========== BOOT ===========
 print("[Godhuman Hub v2.0] Fully loaded.")
 print("  + Anti-detection: namecall hook, anti-kick, property spoof")
 print("  + Humanized: tween jitter, quad easing, attack randomization")
