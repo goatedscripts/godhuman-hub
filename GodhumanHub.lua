@@ -1,4 +1,4 @@
--- GODHUMAN HUB v2.0 - FULL UD
+\-- GODHUMAN HUB v2.0 - FULL UD
 -- Blox Fruits Update 31 - North Dragon - Anti-Detection
 -- Namecall Hook - Anti-Kick - Property Spoof - Humanized Movement
 
