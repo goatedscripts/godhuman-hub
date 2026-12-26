@@ -26,13 +26,13 @@ pcall(function()
     end
 end)
 
--- ╔══════════════════════════════════════════════════════════════════════════════╗
--- ║                      ANTI-DETECTION LAYER                                   ║
--- ╚══════════════════════════════════════════════════════════════════════════════╝
+-- +==============================================================================+
+-- |                      ANTI-DETECTION LAYER                                   |
+-- +==============================================================================+
 
--- ═══════════════════════════════════════
+-- =======================================
 -- 1. NAMECALL HOOK
--- ═══════════════════════════════════════
+-- =======================================
 local mt = getrawmetatable(game)
 local oldNamecall = mt.__namecall
 local oldIndex = mt.__index
@@ -77,9 +77,9 @@ mt.__namecall = newcclosure(function(self, ...)
     return oldNamecall(self, ...)
 end)
 
--- ═══════════════════════════════════════
--- 2. INDEX HOOK — spoof WalkSpeed/JumpPower reads
--- ═══════════════════════════════════════
+-- =======================================
+-- 2. INDEX HOOK - spoof WalkSpeed/JumpPower reads
+-- =======================================
 mt.__index = newcclosure(function(self, key)
     if not checkcaller() then
         if typeof(self) == "Instance" and self:IsA("Humanoid") then
@@ -90,9 +90,9 @@ mt.__index = newcclosure(function(self, key)
     return oldIndex(self, key)
 end)
 
--- ═══════════════════════════════════════
--- 3. NEWINDEX HOOK — block speed resets
--- ═══════════════════════════════════════
+-- =======================================
+-- 3. NEWINDEX HOOK - block speed resets
+-- =======================================
 mt.__newindex = newcclosure(function(self, key, value)
     if not checkcaller() then
         if typeof(self) == "Instance" and self:IsA("Humanoid") then
@@ -106,9 +106,9 @@ end)
 
 setreadonly(mt, true)
 
--- ═══════════════════════════════════════
+-- =======================================
 -- 4. ANTI-TELEPORT
--- ═══════════════════════════════════════
+-- =======================================
 pcall(function()
     local TS = game:GetService("TeleportService")
     local oldTP = TS.Teleport
@@ -121,9 +121,9 @@ pcall(function()
     end
 end)
 
--- ═══════════════════════════════════════
+-- =======================================
 -- 5. GUI PROTECTION
--- ═══════════════════════════════════════
+-- =======================================
 local function ProtectGui(gui)
     if syn and syn.protect_gui then
         syn.protect_gui(gui)
@@ -138,9 +138,9 @@ local function ProtectGui(gui)
     gui.Parent = game.CoreGui
 end
 
--- ═══════════════════════════════════════
+-- =======================================
 -- 6. HUMANIZED TWEEN
--- ═══════════════════════════════════════
+-- =======================================
 local _activeTween = nil
 
 local function HumanTween(targetCFrame, speed)
@@ -170,9 +170,9 @@ local function CancelHumanTween()
     if _activeTween then _activeTween:Cancel(); _activeTween = nil end
 end
 
--- ═══════════════════════════════════════
+-- =======================================
 -- 7. HUMANIZED ATTACK
--- ═══════════════════════════════════════
+-- =======================================
 local function HumanAttack()
     task.wait(0.03 + math.random() * 0.05)
     VIM:SendMouseButtonEvent(0, 0, 0, true, game, 0)
@@ -181,9 +181,9 @@ local function HumanAttack()
     task.wait(0.1 + math.random() * 0.2)
 end
 
--- ═══════════════════════════════════════
+-- =======================================
 -- 8. SAFE REMOTE FIRE
--- ═══════════════════════════════════════
+-- =======================================
 local function SafeFireServer(remote, ...)
     task.wait(0.05 + math.random() * 0.15)
     pcall(function() remote:FireServer(...) end)
@@ -196,11 +196,11 @@ local function SafeInvokeServer(remote, ...)
     return nil
 end
 
-print("[Godhuman] Anti-detection layer loaded ✓")
+print("[Godhuman] Anti-detection layer loaded +")
 
--- ╔══════════════════════════════════════════════════════════════════════════════╗
--- ║                              STATE                                          ║
--- ╚══════════════════════════════════════════════════════════════════════════════╝
+-- +==============================================================================+
+-- |                              STATE                                          |
+-- +==============================================================================+
 
 local State = {
     -- Farm
@@ -261,9 +261,9 @@ local State = {
     FarmDelay = 0.3,
 }
 
--- ╔══════════════════════════════════════════════════════════════════════════════╗
--- ║                              GUI BUILD                                      ║
--- ╚══════════════════════════════════════════════════════════════════════════════╝
+-- +==============================================================================+
+-- |                              GUI BUILD                                      |
+-- +==============================================================================+
 
 local ScreenGui = Instance.new("ScreenGui")
 ScreenGui.Name = "GodhumanHub"
@@ -302,7 +302,7 @@ Instance.new("UICorner", MainFrame).CornerRadius = UDim.new(0, 12)
 local ms = Instance.new("UIStroke", MainFrame)
 ms.Color = C.border; ms.Thickness = 1
 
--- ═══════════ SIDEBAR ═══════════
+-- =========== SIDEBAR ===========
 local Sidebar = Instance.new("Frame")
 Sidebar.Size = UDim2.new(0, 170, 1, 0)
 Sidebar.BackgroundColor3 = C.sidebar
@@ -340,14 +340,14 @@ local sidebarButtons = {}
 local currentPage = nil
 
 local navItems = {
-    {icon = "⚔", name = "Farm"},
-    {icon = "📜", name = "Quests"},
-    {icon = "⚡", name = "Events"},
-    {icon = "🐉", name = "Dragon"},
-    {icon = "👤", name = "Player"},
-    {icon = "🎯", name = "PvP"},
-    {icon = "📍", name = "Teleport"},
-    {icon = "⚙", name = "Settings"},
+    {icon = ">>", name = "Farm"},
+    {icon = "#", name = "Quests"},
+    {icon = "!", name = "Events"},
+    {icon = "*", name = "Dragon"},
+    {icon = "@", name = "Player"},
+    {icon = "+", name = "PvP"},
+    {icon = "~", name = "Teleport"},
+    {icon = "=", name = "Settings"},
 }
 
 local NavScroll = Instance.new("ScrollingFrame")
@@ -427,7 +427,7 @@ pSub.Font = Enum.Font.Gotham
 pSub.TextXAlignment = Enum.TextXAlignment.Left
 pSub.Parent = PlayerInfo
 
--- ═══════════ CONTENT AREA ═══════════
+-- =========== CONTENT AREA ===========
 local ContentArea = Instance.new("Frame")
 ContentArea.Size = UDim2.new(1, -170, 1, 0)
 ContentArea.Position = UDim2.new(0, 170, 0, 0)
@@ -476,7 +476,7 @@ local sIcon = Instance.new("TextLabel")
 sIcon.Size = UDim2.new(0, 30, 1, 0)
 sIcon.Position = UDim2.new(0, 4, 0, 0)
 sIcon.BackgroundTransparency = 1
-sIcon.Text = "🔍"
+sIcon.Text = ">"
 sIcon.TextSize = 14
 sIcon.Parent = SearchFrame
 
@@ -498,7 +498,7 @@ local fsBtn = Instance.new("TextButton")
 fsBtn.Size = UDim2.new(0, 32, 0, 32)
 fsBtn.Position = UDim2.new(1, -32, 0, 14)
 fsBtn.BackgroundColor3 = C.card
-fsBtn.Text = "⛶"
+fsBtn.Text = "X"
 fsBtn.TextColor3 = C.textDim
 fsBtn.TextSize = 16
 fsBtn.Font = Enum.Font.Gotham
@@ -525,9 +525,9 @@ PageScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
 PageScroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
 PageScroll.Parent = ContentArea
 
--- ╔══════════════════════════════════════════════════════════════════════════════╗
--- ║                         COMPONENT BUILDERS                                  ║
--- ╚══════════════════════════════════════════════════════════════════════════════╝
+-- +==============================================================================+
+-- |                         COMPONENT BUILDERS                                  |
+-- +==============================================================================+
 
 local function makeCard(parent, title, order)
     local card = Instance.new("Frame")
@@ -731,9 +731,9 @@ local function makeTab(parent, name, order, active)
     pd.PaddingRight = UDim.new(0, 10)
 end
 
--- ╔══════════════════════════════════════════════════════════════════════════════╗
--- ║                           PAGE BUILDER                                      ║
--- ╚══════════════════════════════════════════════════════════════════════════════╝
+-- +==============================================================================+
+-- |                           PAGE BUILDER                                      |
+-- +==============================================================================+
 
 local function clearContent()
     for _, c in PageScroll:GetChildren() do if c:IsA("GuiObject") then c:Destroy() end end
@@ -791,11 +791,11 @@ local function buildPage(name)
     elseif name == "Dragon" then
         PageTitle.Text = "Dragon"
         PageSub.Text = "North Dragon auto-unlock, mastery & shard farm"
-        makeTab(TabBar, "🐉 North Dragon", 1, true)
+        makeTab(TabBar, "* North Dragon", 1, true)
         makeTab(TabBar, "Skill Tree", 2, false)
         local L, R = twoCol()
         local c1 = makeCard(L, "North Dragon Farm", 1)
-        makeToggle(c1, "Auto Mastery → 400", "NorthDragonFarm", 1)
+        makeToggle(c1, "Auto Mastery -> 400", "NorthDragonFarm", 1)
         makeToggle(c1, "Auto Shard Farm (Sea Events)", "AutoShardFarm", 2)
         makeSlider(c1, "Tween Speed", "TweenSpeed", 50, 300, 3)
         local c2 = makeCard(R, "Skill Tree & Equip", 1)
@@ -805,8 +805,8 @@ local function buildPage(name)
     elseif name == "Player" then
         PageTitle.Text = "Player"
         PageSub.Text = "Stats, ESP, movement"
-        makeTab(TabBar, "📊 Stats & ESP", 1, true)
-        makeTab(TabBar, "🏃 Movement", 2, false)
+        makeTab(TabBar, "# Stats & ESP", 1, true)
+        makeTab(TabBar, "> Movement", 2, false)
         local L, R = twoCol()
         local c1 = makeCard(L, "ESP", 1)
         makeToggle(c1, "Player", "ESPPlayer", 1)
@@ -906,7 +906,7 @@ local function buildPage(name)
     end
 end
 
--- ═══════════ SIDEBAR WIRING ═══════════
+-- =========== SIDEBAR WIRING ===========
 local function selectPage(name)
     currentPage = name
     for n, data in sidebarButtons do
@@ -922,7 +922,7 @@ end
 
 selectPage("Farm")
 
--- ═══════════ DRAGGABLE ═══════════
+-- =========== DRAGGABLE ===========
 local dragging, dragStart, startPos
 Header.InputBegan:Connect(function(input)
     if input.UserInputType == Enum.UserInputType.MouseButton1 then
@@ -947,9 +947,9 @@ fsBtn.MouseButton1Click:Connect(function()
     Sidebar.Visible = not minimized
 end)
 
--- ╔══════════════════════════════════════════════════════════════════════════════╗
--- ║                    CORE LOOPS — ALL HUMANIZED                               ║
--- ╚══════════════════════════════════════════════════════════════════════════════╝
+-- +==============================================================================+
+-- |                    CORE LOOPS - ALL HUMANIZED                               |
+-- +==============================================================================+
 
 local function getRP()
     local c = player.Character
@@ -1195,7 +1195,7 @@ task.spawn(function()
                 for _, obj in Workspace:GetDescendants() do
                     if obj:IsA("Tool") and obj.Parent == Workspace then
                         local h = obj:FindFirstChild("Handle")
-                        if h then makeESP(h, "🍎 " .. obj.Name, Color3.fromRGB(255, 200, 50)) end
+                        if h then makeESP(h, "[F] " .. obj.Name, Color3.fromRGB(255, 200, 50)) end
                     end
                 end
             end
@@ -1203,7 +1203,7 @@ task.spawn(function()
                 for _, obj in Workspace:GetDescendants() do
                     if obj:IsA("Model") and obj.Name:lower():find("chest") then
                         local p = obj:FindFirstChildWhichIsA("BasePart")
-                        if p then makeESP(p, "📦 Chest", Color3.fromRGB(100, 200, 255)) end
+                        if p then makeESP(p, "[C] Chest", Color3.fromRGB(100, 200, 255)) end
                     end
                 end
             end
@@ -1259,7 +1259,7 @@ player.CharacterAdded:Connect(function(c)
     rootPart = c:WaitForChild("HumanoidRootPart")
 end)
 
--- ═══════════ KEYBIND ═══════════
+-- =========== KEYBIND ===========
 UIS.InputBegan:Connect(function(input, gpe)
     if gpe then return end
     if input.KeyCode == Enum.KeyCode.RightControl then
@@ -1267,10 +1267,10 @@ UIS.InputBegan:Connect(function(input, gpe)
     end
 end)
 
--- ═══════════ BOOT ═══════════
+-- =========== BOOT ===========
 print("[Godhuman Hub v2.0] Fully loaded.")
-print("  ✓ Anti-detection: namecall hook, anti-kick, property spoof")
-print("  ✓ Humanized: tween jitter, quad easing, attack randomization")
-print("  ✓ Safe remotes: rate-limited, wrapped in pcall")
-print("  ✓ GUI protected: syn.protect_gui / gethui / randomized name")
-print("  ✓ RightControl to toggle GUI")
+print("  + Anti-detection: namecall hook, anti-kick, property spoof")
+print("  + Humanized: tween jitter, quad easing, attack randomization")
+print("  + Safe remotes: rate-limited, wrapped in pcall")
+print("  + GUI protected: syn.protect_gui / gethui / randomized name")
+print("  + RightControl to toggle GUI")
