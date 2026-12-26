@@ -109,15 +109,16 @@ setreadonly(mt, true)
 -- =======================================
 -- 4. ANTI-TELEPORT
 -- =======================================
-pcall(function()
+local _tpOk, _tpErr = pcall(function()
     local TS = game:GetService("TeleportService")
     local oldTP = TS.Teleport
     TS.Teleport = function(self, placeId, ...)
+        local tpArgs = table.pack(...)
         if not checkcaller() and placeId ~= game.PlaceId then
             warn("[Godhuman] Blocked forced teleport to:", placeId)
             return nil
         end
-        return oldTP(self, placeId, ...)
+        return oldTP(self, placeId, table.unpack(tpArgs))
     end
 end)
 
